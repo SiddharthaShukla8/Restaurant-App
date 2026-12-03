@@ -55,8 +55,12 @@ class HostAgent:
         state = self._state(session_id)
         state["history"].append({"role": "user", "content": message})
         if os.getenv("OPENAI_API_KEY"):
-            reply = self._llm_turn(state, message)
-            mode = "openai"
+            try:
+                reply = self._llm_turn(state, message)
+                mode = "openai"
+            except httpx.HTTPError:
+                reply = self._local_turn(state, message)
+                mode = "local-fallback"
         else:
             reply = self._local_turn(state, message)
             mode = "local"
