@@ -1,4 +1,4 @@
-# Ayush Restaurant
+# Siddhartha Restaurant
 
 Full-stack restaurant site for a Connaught Place dining room: public booking, takeaway, a staff operations board, and a voice concierge that writes into the same kitchen API.
 
@@ -34,9 +34,11 @@ npm run dev
 ```
 
 - Site: http://localhost:5173
+- Other phones/laptops on this Wi‑Fi: the Network URL Vite prints
+- Any device on the internet: keep `npm run dev` running, then `npm run share` and open the `https://….trycloudflare.com` link it prints
 - Kitchen API: http://localhost:5001/api/health
 - Concierge: http://localhost:8000/docs
-- Staff board: http://localhost:5173/kitchen (password is `ADMIN_KEY` in `server/.env`, default `ayush-kitchen`)
+- Staff board: http://localhost:5173/kitchen (password is `ADMIN_KEY` in `server/.env`, default `siddhartha-kitchen`)
 
 MongoDB is optional (`docker compose up -d` or Atlas). Without it, data is stored in `server/data/store.json`.
 
@@ -44,7 +46,7 @@ Put an `OPENAI_API_KEY` in `agent/.env` to switch the concierge from the local s
 
 ## Resume (copy as written)
 
-**Ayush Restaurant — full-stack booking platform**
+**Siddhartha Restaurant — full-stack booking platform**
 
 - React guest site with menu, hours, WhatsApp, and table / takeaway flows backed by Express and MongoDB (file-store fallback).
 - FastAPI concierge agent with tools for menu search, hours, reservations, and orders; browser speech for voice in / typed chat out.

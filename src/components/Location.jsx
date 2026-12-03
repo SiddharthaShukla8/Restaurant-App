@@ -20,7 +20,7 @@ const Location = () => {
         <div className="location_grid">
           <div className="map_wrap">
             <iframe
-              title="Map of Ayush Restaurant in Connaught Place"
+              title="Map of Siddhartha Restaurant in Connaught Place"
               src={mapsEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -28,7 +28,7 @@ const Location = () => {
             />
           </div>
           <div className="location_card">
-            <img src="/place/dining-room.jpg" alt="Dining room at Ayush Restaurant" />
+            <img src="/place/dining-room.jpg" alt="Dining room at Siddhartha Restaurant" />
             <address>
               {restaurant.addressLine}
               <br />

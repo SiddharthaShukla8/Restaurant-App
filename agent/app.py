@@ -14,13 +14,13 @@ from host_agent import host_agent
 from knowledge import kitchen_status
 
 app = FastAPI(
-    title="Ayush Restaurant concierge",
+    title="Siddhartha Restaurant concierge",
     description="Tool-using host agent for hours, menu, reservations, and takeaway.",
     version="1.0.0",
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

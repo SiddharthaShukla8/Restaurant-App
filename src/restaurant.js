@@ -1,9 +1,9 @@
 export const restaurant = {
-  name: "Ayush Restaurant",
-  phoneDisplay: "+91 99990 85486",
-  phoneTel: "+919999085486",
-  whatsapp: "919999085486",
-  email: "info@ayushrestaurant.com",
+  name: "Siddhartha Restaurant",
+  phoneDisplay: "+91 63874 93836",
+  phoneTel: "+916387493836",
+  whatsapp: "916387493836",
+  email: "info@siddhartharestaurant.com",
   addressLine: "B-Block, Rajiv Chowk (CP)",
   city: "New Delhi 110001",
   mapsQuery: "B-Block Rajiv Chowk Connaught Place New Delhi",
@@ -185,9 +185,9 @@ export const buildReservationMessage = (booking) =>
 
 export const persistReservation = (payload) => {
   try {
-    const existing = JSON.parse(localStorage.getItem("ayushReservations") || "[]");
+    const existing = JSON.parse(localStorage.getItem("siddharthaReservations") || "[]");
     existing.push({ ...payload, savedAt: new Date().toISOString() });
-    localStorage.setItem("ayushReservations", JSON.stringify(existing));
+    localStorage.setItem("siddharthaReservations", JSON.stringify(existing));
   } catch {
     // Ignore storage failures.
   }

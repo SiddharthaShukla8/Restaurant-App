@@ -7,23 +7,24 @@ import os
 import re
 from typing import Any
 
+# pyrefly: ignore[missing-import]
 import httpx
 
 from knowledge import format_guest_date, load_dishes, parse_booking_date
 from tools import TOOL_SCHEMAS, find_dish, run_tool
 
 SYSTEM = (
-    "You are the floor concierge at Ayush Restaurant in Connaught Place, New Delhi. "
+    "You are the floor concierge at Siddhartha Restaurant in Connaught Place, New Delhi. "
     "Speak in short, warm sentences. You can check hours, menu, today's offer, address, "
     "book a table, and place takeaway. Prices are before GST. "
     "For bookings you need first name, last name, 10-digit Indian mobile, date, time, party size. "
-    "Do not ask for email. If they give one, use it; otherwise use guest.{phone}@ayushrestaurant.com. "
+    "Do not ask for email. If they give one, use it; otherwise use guest.{phone}@siddhartharestaurant.com. "
     "Never invent a confirmed table — only book via the book_table tool. "
     "If you are unsure what they want, ask how you can help. Never list example dates, times, or sample bookings. "
     "Check check_availability before booking. Offer nearby times. "
     "Use modify_reservation and cancel_reservation for existing tables. "
     "Answer vegetarian and recommendation questions from the menu tools. "
-    "If a tool fails, say so and offer WhatsApp +91 99990 85486."
+    "If a tool fails, say so and offer WhatsApp +91 63874 93836."
 )
 
 WORD_NUMBERS = {
@@ -117,7 +118,7 @@ class HostAgent:
                         "content": result.get("message", ""),
                     }
                 )
-        return "I got stuck talking to the kitchen. WhatsApp +91 99990 85486 and we will sort it."
+        return "I got stuck talking to the kitchen. WhatsApp +91 63874 93836 and we will sort it."
 
     def _remember_tool(self, state: dict[str, Any], result: dict[str, Any]) -> None:
         if result.get("reservation"):
@@ -351,7 +352,7 @@ class HostAgent:
         for key, prompt in need:
             if not slots.get(key):
                 return prompt
-        email = slots.get("email") or f"guest.{slots['phone']}@ayushrestaurant.com"
+        email = slots.get("email") or f"guest.{slots['phone']}@siddhartharestaurant.com"
         result = self._tool(
             state,
             "book_table",

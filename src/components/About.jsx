@@ -12,7 +12,7 @@ const About = () => {
             <p>The only thing we&apos;re serious about is food.</p>
           </div>
           <p className="mid">
-            Ayush Restaurant is a neighbourhood table in the heart of Connaught Place.
+            Siddhartha Restaurant is a neighbourhood table in the heart of Connaught Place.
             We cook with Delhi produce, a slow-fire kitchen, and the kind of hospitality
             that makes a weeknight dinner feel like an occasion. Every plate is finished
             to order — traditional technique, a little modern seasoning, and no shortcuts.
@@ -25,7 +25,7 @@ const About = () => {
           </Link>
         </div>
         <div className="banner">
-          <img src="/about.png" alt="Inside Ayush Restaurant" />
+          <img src="/about.png" alt="Inside Siddhartha Restaurant" />
         </div>
       </div>
     </section>

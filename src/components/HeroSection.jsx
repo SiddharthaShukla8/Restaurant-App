@@ -25,7 +25,7 @@ const HeroSection = () => {
           </div>
         </div>
         <div className="hero_photos">
-          <img src="/hero1.png" alt="Breakfast pancakes at Ayush Restaurant" />
+          <img src="/hero1.png" alt="Breakfast pancakes at Siddhartha Restaurant" />
           <img src="/hero2.png" alt="Crispy burger plated in the dining room" />
         </div>
       </div>

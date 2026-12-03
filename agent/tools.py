@@ -23,7 +23,7 @@ from knowledge import (
 )
 
 KITCHEN_API = os.getenv("KITCHEN_API", "http://127.0.0.1:5001")
-WHATSAPP = os.getenv("RESTAURANT_WHATSAPP", "919999085486")
+WHATSAPP = os.getenv("RESTAURANT_WHATSAPP", "916387493836")
 
 
 def _ok(message: str, **extra) -> dict:
@@ -148,7 +148,7 @@ def book_table(
         wa = _whatsapp(
             "\n".join(
                 [
-                    f"Table request — Ayush Restaurant",
+                    f"Table request — Siddhartha Restaurant",
                     f"Name: {first_name} {last_name}",
                     f"Guests: {party_size}",
                     f"When: {when}",

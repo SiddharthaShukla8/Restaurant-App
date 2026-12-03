@@ -23,7 +23,7 @@ const Footer = () => {
       <div className="container">
         <div className="footer_section">
           <div className="footer_col">
-            <h3>AYUSH RESTAURANT</h3>
+            <h3>SIDDHARTHA RESTAURANT</h3>
             <p>The only thing we&apos;re serious about is food.</p>
             <div className="social_icons">
               <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer">
@@ -100,7 +100,7 @@ const Footer = () => {
         </div>
 
         <div className="footer_bottom">
-          <p>&copy; {new Date().getFullYear()} AYUSH RESTAURANT. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} SIDDHARTHA RESTAURANT. All rights reserved.</p>
         </div>
       </div>
     </footer>

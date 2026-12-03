@@ -29,7 +29,7 @@ const Kitchen = () => {
   useEffect(() => {
     if (!token) return;
     load(token).catch(() => {
-      sessionStorage.removeItem("ayushKitchenToken");
+      sessionStorage.removeItem("siddharthaKitchenToken");
       setToken("");
     });
   }, [token]);
@@ -38,7 +38,7 @@ const Kitchen = () => {
     e.preventDefault();
     try {
       const { data } = await api.post("/auth/login", { password });
-      sessionStorage.setItem("ayushKitchenToken", data.token);
+      sessionStorage.setItem("siddharthaKitchenToken", data.token);
       setToken(data.token);
       toast.success("Kitchen unlocked.");
     } catch (error) {
@@ -93,7 +93,7 @@ const Kitchen = () => {
         <button
           type="button"
           onClick={() => {
-            sessionStorage.removeItem("ayushKitchenToken");
+            sessionStorage.removeItem("siddharthaKitchenToken");
             setToken("");
           }}
         >

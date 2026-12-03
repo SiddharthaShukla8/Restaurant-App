@@ -2,10 +2,10 @@ import axios from "axios";
 
 export const api = axios.create({
   baseURL: "/api",
-  timeout: 12000,
+  timeout: 20000,
 });
 
-export const kitchenToken = () => sessionStorage.getItem("ayushKitchenToken") || "";
+export const kitchenToken = () => sessionStorage.getItem("siddharthaKitchenToken") || "";
 
 export const kitchenApi = () =>
   axios.create({
@@ -20,7 +20,7 @@ export const agentApi = axios.create({
 });
 
 export const agentSessionId = () => {
-  const key = "ayushAgentSession";
+  const key = "siddharthaAgentSession";
   let id = sessionStorage.getItem(key);
   if (!id) {
     id = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -30,7 +30,7 @@ export const agentSessionId = () => {
 };
 
 export const newAgentSession = () => {
-  const key = "ayushAgentSession";
+  const key = "siddharthaAgentSession";
   const id = `web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   sessionStorage.setItem(key, id);
   return id;

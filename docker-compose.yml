@@ -4,7 +4,7 @@ services:
     ports:
       - "27017:27017"
     volumes:
-      - ayush_mongo:/data/db
+      - siddhartha_mongo:/data/db
 
 volumes:
-  ayush_mongo:
+  siddhartha_mongo:

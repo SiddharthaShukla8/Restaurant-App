@@ -35,7 +35,7 @@ const Navbar = () => {
         }}
         style={{ cursor: "pointer" }}
       >
-        AYUSH
+        SIDDHARTHA
       </div>
       <div className={show ? "navLinks showmenu" : "navLinks"}>
         <div className="links">

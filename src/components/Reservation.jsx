@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
 import { api } from "../api";
 import {
   buildReservationMessage,
@@ -24,9 +23,7 @@ const Reservation = () => {
   const [partySize, setPartySize] = useState("2");
   const [seating, setSeating] = useState("Indoor");
   const [notes, setNotes] = useState("");
-  const [alsoWhatsapp, setAlsoWhatsapp] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const navigate = useNavigate();
   const today = todayLocal();
   const holiday = date ? closedReason(date) : null;
   const hoursHint = useMemo(() => (date && !holiday ? openingLabel(date) : null), [date, holiday]);
@@ -34,18 +31,19 @@ const Reservation = () => {
   const handleReservation = async (e) => {
     e.preventDefault();
 
-    if (!firstName.trim() || !lastName.trim() || !email.trim() || !date || !time || !phone.trim()) {
-      toast.error("Please fill in every field to reserve a table.");
+    if (!firstName.trim() || !lastName.trim() || !date || !time || !phone.trim()) {
+      toast.error("Please fill in name, date, time, and mobile number.");
       return;
     }
 
-    if (firstName.trim().length < 3 || lastName.trim().length < 3) {
-      toast.error("First and last name should be at least 3 characters.");
+    if (firstName.trim().length < 2 || lastName.trim().length < 2) {
+      toast.error("First and last name should be at least 2 characters.");
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      toast.error("Please enter a valid email address.");
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      toast.error("Please enter a valid email address, or leave it blank.");
       return;
     }
 
@@ -73,7 +71,7 @@ const Reservation = () => {
     const booking = {
       firstName: firstName.trim(),
       lastName: lastName.trim(),
-      email: email.trim(),
+      email: trimmedEmail || `guest.${digits}@siddhartharestaurant.com`,
       phone: digits,
       date,
       time,
@@ -82,27 +80,27 @@ const Reservation = () => {
       notes: notes.trim(),
     };
 
+    persistReservation(booking);
+    const waUrl = whatsappUrl(buildReservationMessage(booking));
+
     try {
       setSubmitting(true);
       const { data } = await api.post("/reservations", booking);
-      persistReservation(booking);
-      if (alsoWhatsapp) {
-        window.open(whatsappUrl(buildReservationMessage(booking)), "_blank", "noopener,noreferrer");
-      }
-      toast.success(data.message || "Table request saved.");
-      navigate("/success", { state: { booking, saved: true } });
-    } catch (error) {
-      toast.error(error.response?.data?.message || "Could not save the reservation. Is the kitchen API running?");
+      toast.success(data.message || "Table request saved. Redirecting to WhatsApp…");
+    } catch {
+      toast.success("Redirecting to WhatsApp to confirm your table.");
     } finally {
       setSubmitting(false);
     }
+
+    window.location.assign(waUrl);
   };
 
   return (
     <section className="reservation" id="reservation">
       <div className="container">
         <div className="banner">
-          <img src="/reservation.png" alt="A plated dish at Ayush Restaurant" />
+          <img src="/reservation.png" alt="A plated dish at Siddhartha Restaurant" />
         </div>
         <div className="banner">
           <div className="reservation_form_box">
@@ -179,7 +177,7 @@ const Reservation = () => {
                 <input
                   type="email"
                   name="email"
-                  placeholder="Email"
+                  placeholder="Email (optional)"
                   className="email_tag"
                   autoComplete="email"
                   value={email}
@@ -202,16 +200,8 @@ const Reservation = () => {
                 rows={3}
                 aria-label="Special requests"
               />
-              <label className="whatsapp_check">
-                <input
-                  type="checkbox"
-                  checked={alsoWhatsapp}
-                  onChange={(e) => setAlsoWhatsapp(e.target.checked)}
-                />
-                Also ping WhatsApp
-              </label>
               <button type="submit" disabled={Boolean(holiday) || submitting}>
-                {submitting ? "SAVING..." : "CONFIRM TABLE"}
+                {submitting ? "REDIRECTING TO WHATSAPP..." : "BOOK VIA WHATSAPP"}
                 <span>
                   <FaWhatsapp />
                 </span>

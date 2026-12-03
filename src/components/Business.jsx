@@ -61,7 +61,7 @@ const Business = () => {
           <h1 className="heading">FOR THE BUSINESS OF EATING</h1>
           <p>
             Lunch covers the afternoon. Private dining covers the bill. A gift credit brings someone
-            back. First booking: mention <strong>AYUSH-FIRST</strong> on WhatsApp for a complimentary dessert.
+            back. First booking: mention <strong>SIDDHARTHA-FIRST</strong> on WhatsApp for a complimentary dessert.
           </p>
         </div>
         <div className="business_grid">

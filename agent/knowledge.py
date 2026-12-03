@@ -91,7 +91,7 @@ def kitchen_status() -> dict:
         "label": "Kitchen is open" if open_now else "Kitchen is closed",
         "hours_today": opening_label(date_str),
         "now": now.strftime("%I:%M %p").lstrip("0"),
-        "phone": "+91 99990 85486",
+        "phone": "+91 63874 93836",
         "address": "B-Block, Rajiv Chowk (CP), New Delhi 110001",
     }
 
